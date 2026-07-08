@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FASTEN & CO. — Premium Garment Hardware & Trims</title>
+  <meta name="description" content="FASTEN & CO. supplies premium buttons, zippers, woven labels, and trims for high-end garment manufacturing. Build to spec.">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Background Ambient Glows -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Header -->
+  <header class="glassmorphism">
+    <div class="navwrap">
+      <a href="#home" class="brand"><span class="dot"></span>FASTEN&nbsp;&amp;&nbsp;CO.</a>
+      <nav>
+        <ul id="navlist">
+          <li><a href="#about">About</a></li>
+          <li><a href="#configurator">Configurator</a></li>
+          <li><a href="#products">Catalog</a></li>
+          <li><a href="#gallery">Materials</a></li>
+          <li><button id="swatchCartBtn" class="navcta">Swatch Tray <span id="cartCount">0</span></button></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamBtn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Swatch Tray Modal -->
+  <div id="swatchTrayOverlay" class="swatch-tray-overlay">
+    <div class="swatch-tray glassmorphism">
+      <div class="tray-header">
+        <h3>Swatch Request Tray</h3>
+        <button id="closeTrayBtn" class="close-btn">&times;</button>
+      </div>
+      <div id="trayItems" class="tray-items">
+        <p class="empty-msg">Your tray is empty.</p>
+      </div>
+      <div class="tray-footer">
+        <a href="#contact" id="checkoutTrayBtn" class="btn btn-primary disabled">Request these items</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="wrap hero fade-in-up">
+      <div class="hero-content">
+        <span class="eyebrow">Buttons — Zippers — Labels — Trims</span>
+        <h1>Every garment<br>needs its<br><span class="accent">hardware.</span></h1>
+        <p class="lead">FASTEN & CO. supplies the premium parts that hold a garment together — buttons, zippers, woven labels, and buckles — perfectly matched to your spec sheet.</p>
+        <div class="btnrow">
+          <a href="#configurator" class="btn btn-primary">Try the Configurator</a>
+          <a href="#products" class="btn btn-ghost">View the Catalog</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <!-- Interactive 3D/Hover elements -->
+        <div class="floating-card c-btn"><img src="assets/brass_button.png" alt="Brass Button"></div>
+        <div class="floating-card c-zip"><img src="assets/coil_zipper.png" alt="Coil Zipper"></div>
+        <div class="floating-card c-lbl"><img src="assets/woven_label.png" alt="Woven Label"></div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats wrap fade-in-up delay-1">
+      <div class="statrow glass-panel">
+        <div class="stat"><span class="num">500</span><span class="label">Unit minimum order</span></div>
+        <div class="stat"><span class="num">10-15</span><span class="label">Days lead time</span></div>
+        <div class="stat"><span class="num">5</span><span class="label">Days to sample</span></div>
+        <div class="stat"><span class="num">40+</span><span class="label">Countries shipped to</span></div>
+      </div>
+    </div>
+
+    <!-- CONFIGURATOR SECTION -->
+    <section id="configurator" class="wrap fade-in-up">
+      <div class="section-head">
+        <span class="eyebrow">Interactive Lab</span>
+        <h2>Spec Configurator.</h2>
+        <p class="subtitle">Design your perfect button and add it to your swatch card request instantly.</p>
+      </div>
+      <div class="config-grid glass-panel">
+        <div class="config-controls">
+          <div class="control-group">
+            <label for="conf-type">Style</label>
+            <select id="conf-type">
+              <option value="2-hole">2-Hole Standard</option>
+              <option value="4-hole" selected>4-Hole Classic</option>
+              <option value="shank">Shank Back</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="conf-size">Diameter: <span id="val-size">15</span>mm</label>
+            <input type="range" id="conf-size" min="10" max="32" value="15">
+          </div>
+          <div class="control-group">
+            <label for="conf-material">Material Finish</label>
+            <select id="conf-material">
+              <option value="brass">Raw Brass</option>
+              <option value="matte-black">Matte Black Alloy</option>
+              <option value="resin">Polyester Resin</option>
+              <option value="horn">Horn Effect</option>
+            </select>
+          </div>
+          <button id="addConfigToTrayBtn" class="btn btn-primary config-add">Add to Swatch Tray</button>
+        </div>
+        <div class="config-visual">
+          <div class="spec-diagram">
+            <svg id="liveSpecSVG" viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg">
+              <circle id="svg-outer" cx="210" cy="170" r="120" fill="none" stroke="#B98B4E" stroke-width="2"/>
+              <g id="svg-holes">
+                <circle cx="170" cy="130" r="9" fill="#1C2126" stroke="#E7E1D3" stroke-width="2"/>
+                <circle cx="250" cy="130" r="9" fill="#1C2126" stroke="#E7E1D3" stroke-width="2"/>
+                <circle cx="170" cy="210" r="9" fill="#1C2126" stroke="#E7E1D3" stroke-width="2"/>
+                <circle cx="250" cy="210" r="9" fill="#1C2126" stroke="#E7E1D3" stroke-width="2"/>
+              </g>
+              <!-- Annotations -->
+              <line class="spec-line" x1="210" y1="50" x2="210" y2="20"/>
+              <line class="spec-line" x1="90" y1="170" x2="60" y2="170"/>
+              <text id="svg-text-size" x="150" y="14" class="spec-text strong">DIAMETER 15mm</text>
+              <text id="svg-text-type" x="290" y="82" class="spec-text">4-HOLE</text>
+              <text id="svg-text-mat" x="150" y="360" class="spec-text">MATERIAL — BRASS</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS (CATALOG) -->
+    <section id="products" class="wrap fade-in-up">
+      <div class="section-head">
+        <span class="eyebrow">The catalog</span>
+        <h2>Premium categories, built to spec.</h2>
+      </div>
+      <div class="prod-grid">
+        <div class="tag swing-anim">
+          <div class="string"></div>
+          <span class="code">BTN-01 — BTN-48</span>
+          <h3>Buttons</h3>
+          <p>2-hole, 4-hole, shank, and snap buttons in resin, metal, and horn-look finishes, 10mm–32mm.</p>
+          <button class="btn-text add-catalog-item" data-item="Buttons">Add to Tray &rarr;</button>
+        </div>
+        <div class="tag swing-anim delay-1">
+          <div class="string"></div>
+          <span class="code">ZIP-01 — ZIP-30</span>
+          <h3>Zippers</h3>
+          <p>Coil and vislon zippers, gauge #3 to #8, closed or open-end, tape matched to your Pantone.</p>
+          <button class="btn-text add-catalog-item" data-item="Zippers">Add to Tray &rarr;</button>
+        </div>
+        <div class="tag swing-anim delay-2">
+          <div class="string"></div>
+          <span class="code">LBL-01 — LBL-22</span>
+          <h3>Labels &amp; Tags</h3>
+          <p>Woven and printed care labels, size tags, and hang tags, from 6mm width.</p>
+          <button class="btn-text add-catalog-item" data-item="Labels">Add to Tray &rarr;</button>
+        </div>
+        <div class="tag swing-anim">
+          <div class="string"></div>
+          <span class="code">BKL-01 — BKL-18</span>
+          <h3>Buckles &amp; Rings</h3>
+          <p>D-rings, sliders, and adjusters in zinc alloy and matte nickel finishes.</p>
+          <button class="btn-text add-catalog-item" data-item="Buckles">Add to Tray &rarr;</button>
+        </div>
+        <div class="tag swing-anim delay-1">
+          <div class="string"></div>
+          <span class="code">ELT-01 — ELT-15</span>
+          <h3>Elastics &amp; Tapes</h3>
+          <p>Knit and woven elastics, twill tape, and grosgrain ribbon, 6mm to 50mm wide.</p>
+          <button class="btn-text add-catalog-item" data-item="Elastics & Tapes">Add to Tray &rarr;</button>
+        </div>
+        <div class="tag swing-anim delay-2">
+          <div class="string"></div>
+          <span class="code">SNP-01 — SNP-12</span>
+          <h3>Snaps &amp; Rivets</h3>
+          <p>Prong snaps, jeans buttons, and rivets — hand-set or machine-applied on request.</p>
+          <button class="btn-text add-catalog-item" data-item="Snaps & Rivets">Add to Tray &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY / MATERIALS -->
+    <section id="gallery" class="wrap fade-in-up">
+      <div class="section-head">
+        <span class="eyebrow">Materials on hand</span>
+        <h2>A closer look at the stock room.</h2>
+      </div>
+      <div class="gal-grid">
+        <figure class="gal-tile">
+          <img src="assets/coil_zipper.png" alt="Coil zipper teeth">
+          <div class="gal-overlay">
+            <figcaption>Coil zipper teeth</figcaption>
+          </div>
+        </figure>
+        <figure class="gal-tile">
+          <img src="assets/woven_label.png" alt="Woven label ground">
+          <div class="gal-overlay">
+            <figcaption>Woven label ground</figcaption>
+          </div>
+        </figure>
+        <figure class="gal-tile">
+          <img src="assets/brass_button.png" alt="Brass button facing">
+          <div class="gal-overlay">
+            <figcaption>Brass button facing</figcaption>
+          </div>
+        </figure>
+        <figure class="gal-tile">
+          <img src="assets/grosgrain_weave.png" alt="Grosgrain weave">
+          <div class="gal-overlay">
+            <figcaption>Grosgrain weave</figcaption>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ABOUT / TESTIMONIALS -->
+    <section id="about" class="wrap fade-in-up">
+      <div class="about-grid glass-panel">
+        <div class="about-content">
+          <span class="eyebrow">Precision & Quality</span>
+          <h2>What we make isn't seen. It's felt.</h2>
+          <p>A button that's <strong>0.2mm too thick</strong> jams a buttonholer. A zipper tape one shade off Pantone gets rejected at QC. We build every piece to the number on your spec sheet, not close to it.</p>
+          <div class="quote-block">
+            <p class="qtext">"We sent a Pantone code and got the zipper tape matched on the first run. The swatch card system means our QC team isn't guessing what was approved."</p>
+            <span class="who">— Production Manager, Premium Menswear</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="wrap fade-in-up">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow">Get in touch</span>
+          <h2>Request a swatch card.</h2>
+          <p>Tell us what you're sourcing and we'll send physical swatches matched to your spec, along with lead time and minimum order quantity for your run.</p>
+          <div class="info-line"><span class="k">Email</span><span>hello@fastenandco.com</span></div>
+          <div class="info-line"><span class="k">Phone</span><span>+1 (800) 555-0199</span></div>
+          <div class="info-line"><span class="k">Studio</span><span>Unit 4, Textile District, NY</span></div>
+        </div>
+        <div class="form-wrapper glass-panel">
+          <form id="inquiryForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" required>
+            </div>
+            <div class="form-group">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" required>
+            </div>
+            <div class="form-group full">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required>
+            </div>
+            <div class="form-group full">
+              <label for="message">Requested Items & Notes</label>
+              <textarea id="message" name="message" placeholder="Quantities, deadlines, spec sheet details..."></textarea>
+            </div>
+            <div class="full submit-row">
+              <button type="submit" class="btn btn-primary submit-btn">
+                <span>Send inquiry</span>
+                <div class="spinner"></div>
+              </button>
+            </div>
+          </form>
+          <div id="formMsg" class="form-success">
+            <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            <h3>Inquiry received</h3>
+            <p>We'll reply with swatch details within 2 business days.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="foot-grid">
+      <span class="foot-brand">FASTEN &amp; CO.</span>
+      <ul class="foot-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#configurator">Configurator</a></li>
+        <li><a href="#products">Catalog</a></li>
+        <li><a href="#gallery">Materials</a></li>
+      </ul>
+    </div>
+    <p class="copyright">© 2026 FASTEN &amp; CO. — Garment hardware &amp; trims. Premium Web App Demonstration.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

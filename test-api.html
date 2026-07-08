@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Testing Page</title>
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            padding: 40px; 
+            background: #1C2126; 
+            color: #E7E1D3; 
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        button { 
+            padding: 12px 24px; 
+            font-size: 16px; 
+            cursor: pointer; 
+            background: #B98B4E; 
+            color: #1C2126;
+            border: none; 
+            border-radius: 4px;
+            font-weight: bold; 
+            transition: background 0.2s;
+        }
+        button:hover { background: #D6AE76; }
+        .status-badge { 
+            display: inline-block; 
+            padding: 6px 12px; 
+            border-radius: 4px; 
+            margin-left: 15px; 
+            font-family: monospace;
+            font-weight: bold; 
+        }
+        .status-200 { background: #2E7D32; color: #E8F5E9; }
+        .status-error { background: #C62828; color: #FFEBEE; }
+        pre { 
+            background: #262C33; 
+            padding: 24px; 
+            border-radius: 8px; 
+            overflow-x: auto; 
+            border: 1px solid rgba(231,225,211,0.1);
+        }
+        .controls { margin: 30px 0; display: flex; align-items: center; }
+    </style>
+</head>
+<body>
+    <h1>API Fetch Tester</h1>
+    <p>This page sends an HTTP GET request to the backend server to retrieve product data.</p>
+    
+    <div class="controls">
+        <button id="fetchBtn">GET Products</button>
+        <span id="statusBadge" class="status-badge" style="display:none;"></span>
+    </div>
+    
+    <h3>JSON Response Data:</h3>
+    <pre id="jsonOutput">Click the button to send the request...</pre>
+
+    <script>
+        document.getElementById('fetchBtn').addEventListener('click', async () => {
+            const statusBadge = document.getElementById('statusBadge');
+            const jsonOutput = document.getElementById('jsonOutput');
+            
+            // Show loading state
+            statusBadge.style.display = 'none';
+            jsonOutput.textContent = "Fetching data...";
+            
+            try {
+                // 1. Send the HTTP GET request to our route
+                const response = await fetch('/api/products');
+                
+                // 2. Display the HTTP Status Code (e.g. 200 OK, 404 Not Found)
+                statusBadge.style.display = 'inline-block';
+                statusBadge.textContent = `${response.status} ${response.statusText}`;
+                
+                if (response.ok) {
+                    statusBadge.className = 'status-badge status-200';
+                } else {
+                    statusBadge.className = 'status-badge status-error';
+                }
+
+                // 3. Parse and display the JSON body
+                const data = await response.json();
+                jsonOutput.textContent = JSON.stringify(data, null, 2);
+
+            } catch (error) {
+                // This catches network errors (like server being offline)
+                statusBadge.style.display = 'inline-block';
+                statusBadge.className = 'status-badge status-error';
+                statusBadge.textContent = 'Network Error';
+                
+                jsonOutput.textContent = "Error: The server could not be reached.\n\n" + error.toString();
+            }
+        });
+    </script>
+</body>
+</html>
